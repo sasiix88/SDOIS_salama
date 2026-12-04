@@ -101,12 +101,12 @@ def make_firm() -> RepairFirm:
     warehouse = Warehouse(1, Address("Minsk", "Parts St", "9", "1", "220000"), 100)
     category = PartCategory("parts", "phone and laptop spare parts", False)
     part_specs = [
-        (1, "phone screen", 60.0, ["galaxy s21", "iphone"]),
-        (2, "phone battery", 30.0, ["galaxy s21", "iphone"]),
-        (3, "phone charging port", 15.0, ["galaxy s21", "iphone"]),
-        (4, "laptop keyboard", 40.0, ["hp", "hp2", "thinkpad"]),
-        (5, "laptop screen", 90.0, ["hp", "hp2", "thinkpad"]),
-        (6, "laptop battery", 50.0, ["hp", "hp2", "thinkpad"]),
+        (1, "phone screen", 60.0, ["galaxy", "iphone", "xiaomi"]),
+        (2, "phone battery", 30.0, ["galaxy", "iphone", "xiaomi"]),
+        (3, "phone charging port", 15.0, ["galaxy", "iphone", "xiaomi"]),
+        (4, "laptop keyboard", 40.0, ["thinkpad", "asus", "hp"]),
+        (5, "laptop screen", 90.0, ["thinkpad", "asus", "hp"]),
+        (6, "laptop battery", 50.0, ["thinkpad", "asus", "hp"]),
     ]
     for part_id, name, price, models in part_specs:
         part = SparePart(part_id, name, category, price, models)
