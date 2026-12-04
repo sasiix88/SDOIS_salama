@@ -99,9 +99,18 @@ def make_firm() -> RepairFirm:
     firm.schedules = {technician: schedule, laptop_technician: laptop_schedule}
 
     warehouse = Warehouse(1, Address("Minsk", "Parts St", "9", "1", "220000"), 100)
-    screen_category = PartCategory("screens", "phone and laptop screens", False)
-    screen = SparePart(1, "Galaxy screen", screen_category, 50.0, ["Galaxy S21"])
-    warehouse.add_stock(StockItem(screen, 5, 2, "A1"))
+    category = PartCategory("parts", "phone and laptop spare parts", False)
+    part_specs = [
+        (1, "phone screen", 60.0, ["Galaxy S21", "iPhone"]),
+        (2, "phone battery", 30.0, ["Galaxy S21", "iPhone"]),
+        (3, "phone charging port", 15.0, ["Galaxy S21", "iPhone"]),
+        (4, "laptop keyboard", 40.0, ["hp", "hp2", "ThinkPad"]),
+        (5, "laptop screen", 90.0, ["hp", "hp2", "ThinkPad"]),
+        (6, "laptop battery", 50.0, ["hp", "hp2", "ThinkPad"]),
+    ]
+    for part_id, name, price, models in part_specs:
+        part = SparePart(part_id, name, category, price, models)
+        warehouse.add_stock(StockItem(part, 5, 2, f"A{part_id}"))
     firm.warehouse = warehouse
 
     firm.discount = Discount("WELCOME10", 10.0, date(2027, 1, 1), 50.0)
@@ -219,7 +228,8 @@ def build_estimate(state: dict) -> None:
     estimate = Estimate(estimate_id, order, hours, rate, budget, TODAY)
     warehouse = state["firm"].warehouse
     for item in warehouse.stock:
-        print(f"  {item.part.part_id}. {item.part.name} ({item.available()} left)")
+        models = ", ".join(item.part.compatible_models)
+        print(f"  {item.part.part_id}. {item.part.name} ({item.available()} left, fits: {models})")
     part_id = ask_int("part id to add (0 to skip): ")
     if part_id:
         for item in warehouse.stock:
