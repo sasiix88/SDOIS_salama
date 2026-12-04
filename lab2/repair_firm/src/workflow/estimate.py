@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ..exceptions import InvalidPartError
@@ -16,7 +17,7 @@ class Estimate:
     """Labor plus parts priced for the client."""
 
     def __init__(self, estimate_id: int, order: RepairOrder, labor_hours: float,
-                 labor_rate: float, client_budget: float) -> None:
+                 labor_rate: float, client_budget: float, created_at: date) -> None:
         self.estimate_id = estimate_id
         self.order = order
         self.labor_hours = labor_hours
@@ -24,6 +25,7 @@ class Estimate:
         self.parts: list[StockItem] = []
         self.discount: Discount | None = None
         self.client_budget = client_budget
+        self.created_at = created_at
 
     def add_part(self, item: StockItem, count: int = 1) -> None:
         """Add a part after checking it fits the device."""
@@ -37,7 +39,7 @@ class Estimate:
         """Labor cost plus every part price, minus the discount."""
         total = self.labor_hours * self.labor_rate
         total += sum(item.part.price_with_markup() for item in self.parts)
-        if self.discount is not None and self.discount.applies_to(total):
+        if self.discount is not None and self.discount.applies_to(total, self.created_at):
             total -= total * self.discount.effective_percent() / 100
         return round(total, 2)
 
