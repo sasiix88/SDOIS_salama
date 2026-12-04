@@ -58,6 +58,7 @@ def main() -> None:
     order.advance_stage(today)
     order.advance_stage(today)
     order.advance_stage(today)
+    order.advance_stage(today)
 
     firm.close_order(1, today)
     print(firm.monthly_summary())
