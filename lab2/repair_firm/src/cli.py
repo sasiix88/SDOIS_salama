@@ -88,8 +88,15 @@ def make_firm() -> RepairFirm:
     qualification = Qualification("senior", ["phone", "laptop"], date(2027, 1, 1), "ACME")
     technician = Technician(1, "Sam", date(2024, 5, 1), 800.0, contact, qualification, "phone")
     schedule = WorkSchedule(technician)
-    firm.technicians = [technician]
-    firm.schedules = {technician: schedule}
+
+    laptop_contact = ContactInfo("+7654321", "max@quickfix.example", "email")
+    laptop_qualification = Qualification("senior", ["laptop"], date(2027, 1, 1), "ACME")
+    laptop_technician = Technician(2, "Max", date(2024, 6, 1), 800.0,
+                                   laptop_contact, laptop_qualification, "laptop")
+    laptop_schedule = WorkSchedule(laptop_technician)
+
+    firm.technicians = [technician, laptop_technician]
+    firm.schedules = {technician: schedule, laptop_technician: laptop_schedule}
 
     warehouse = Warehouse(1, Address("Minsk", "Parts St", "9", "1", "220000"), 100)
     screen_category = PartCategory("screens", "phone and laptop screens", False)
