@@ -147,6 +147,8 @@ def check_in_device(state: dict) -> None:
     """Create a repair request for a device a client brings in."""
     client = pick_client(state)
     kind = ask_choice("device type (phone/laptop): ", ["phone", "laptop"])
+    models = ["galaxy", "iphone", "xiaomi"] if kind == "phone" else ["thinkpad", "asus", "hp"]
+    print(f"supported models: {', '.join(models)}")
     device_id = len(state["devices"]) + 1
     brand = ask("brand: ")
     model = ask("model: ").lower()
