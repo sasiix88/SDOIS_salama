@@ -101,12 +101,12 @@ def make_firm() -> RepairFirm:
     warehouse = Warehouse(1, Address("Minsk", "Parts St", "9", "1", "220000"), 100)
     category = PartCategory("parts", "phone and laptop spare parts", False)
     part_specs = [
-        (1, "phone screen", 60.0, ["galaxy", "iphone", "xiaomi"]),
-        (2, "phone battery", 30.0, ["galaxy", "iphone", "xiaomi"]),
-        (3, "phone charging port", 15.0, ["galaxy", "iphone", "xiaomi"]),
-        (4, "laptop keyboard", 40.0, ["thinkpad", "asus", "hp"]),
-        (5, "laptop screen", 90.0, ["thinkpad", "asus", "hp"]),
-        (6, "laptop battery", 50.0, ["thinkpad", "asus", "hp"]),
+        (1, "phone screen", 60.0, ["galaxy s21", "iphone 15", "redmi note 13"]),
+        (2, "phone battery", 30.0, ["galaxy s21", "iphone 15", "redmi note 13"]),
+        (3, "phone charging port", 15.0, ["galaxy s21", "iphone 15", "redmi note 13"]),
+        (4, "laptop keyboard", 40.0, ["thinkpad t14", "asus vivobook", "hp pavilion"]),
+        (5, "laptop screen", 90.0, ["thinkpad t14", "asus vivobook", "hp pavilion"]),
+        (6, "laptop battery", 50.0, ["thinkpad t14", "asus vivobook", "hp pavilion"]),
     ]
     for part_id, name, price, models in part_specs:
         part = SparePart(part_id, name, category, price, models)
@@ -147,7 +147,8 @@ def check_in_device(state: dict) -> None:
     """Create a repair request for a device a client brings in."""
     client = pick_client(state)
     kind = ask_choice("device type (phone/laptop): ", ["phone", "laptop"])
-    models = ["galaxy", "iphone", "xiaomi"] if kind == "phone" else ["thinkpad", "asus", "hp"]
+    models = (["galaxy s21", "iphone 15", "redmi note 13"] if kind == "phone"
+              else ["thinkpad t14", "asus vivobook", "hp pavilion"])
     print(f"supported models: {', '.join(models)}")
     device_id = len(state["devices"]) + 1
     brand = ask("brand: ")
