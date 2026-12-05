@@ -1,7 +1,6 @@
 """Tests for the finance package."""
 
 import pytest
-
 from src.exceptions import EstimateExceededError, PaymentError, WarrantyExpiredError
 from src.finance.bookkeeping import Bookkeeping
 from src.finance.discount import Discount

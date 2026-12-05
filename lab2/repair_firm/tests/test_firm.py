@@ -1,7 +1,6 @@
 """Tests for the firm package."""
 
 import pytest
-
 from src.clients.repair_request import RepairRequest
 from src.exceptions import (
     DeviceNotSupportedError,

@@ -3,7 +3,6 @@
 from datetime import date
 
 import pytest
-
 from src.exceptions import InvalidOrderStateError, InvalidPartError
 from src.finance.discount import Discount
 from src.parts.part_category import PartCategory
