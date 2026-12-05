@@ -8,6 +8,7 @@ from ..constants import URGENT_FEE_PERCENT
 
 if TYPE_CHECKING:
     from datetime import datetime
+
     from .client import Client
     from .device import Device
 

@@ -5,8 +5,12 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ..exceptions import (DeviceNotSupportedError, InvalidOrderStateError,
-                          OrderNotFoundError, TechnicianNotAvailableError)
+from ..exceptions import (
+    DeviceNotSupportedError,
+    InvalidOrderStateError,
+    OrderNotFoundError,
+    TechnicianNotAvailableError,
+)
 from ..workflow.repair_order import RepairOrder
 from .branch_office import BranchOffice
 from .repair_catalog import RepairCatalog

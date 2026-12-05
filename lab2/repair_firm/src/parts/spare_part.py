@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 from ..constants import PART_MARKUP_PERCENT
 
 if TYPE_CHECKING:
-    from .part_category import PartCategory
     from ..clients.device import Device
+    from .part_category import PartCategory
 
 
 class SparePart:

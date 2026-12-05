@@ -1,7 +1,7 @@
 """Tests for the console menu and the demo script."""
 
-import src.cli as cli
 import src.main as demo
+from src import cli
 
 
 def run_menu(monkeypatch, answers):

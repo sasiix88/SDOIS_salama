@@ -93,17 +93,50 @@ jobs:
           cp README.md dist/
           cd dist && zip -r ../lab1_linux.zip .
 
+      - name: Package Lab 2 release artifact
+        run: |
+          mkdir -p dist/lab2
+          cp -r lab2/repair_firm/src dist/lab2/src
+          cp -r lab2/repair_firm/tests dist/lab2/tests
+          cp -r lab2/repair_firm/tools dist/lab2/tools
+          cp lab2/repair_firm/requirements.txt dist/lab2/
+          cp lab2/repair_firm/pytest.ini dist/lab2/
+          cp lab2/repair_firm/.coveragerc dist/lab2/
+          cp lab2/repair_firm/README.md dist/lab2/
+
+          printf '%s\n' \
+            '# How to run Lab 2' \
+            '' \
+            'Python 3 with a virtual environment:' \
+            '' \
+            '    python -m venv .venv' \
+            '    source .venv/bin/activate' \
+            '    pip install -r requirements.txt' \
+            '' \
+            'Console menu:' \
+            '' \
+            '    python -m src.cli' \
+            '' \
+            'Tests with coverage:' \
+            '' \
+            '    pytest --cov=src' \
+            '' \
+            'Class inventory tables: see README.md' \
+            > dist/lab2/RUN.md
+          cd dist && zip -r ../lab2_linux.zip lab2
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lab1-${{ github.run_number }}
-          name: Lab 1 - Linux build ${{ github.run_number }}
+          tag_name: release-${{ github.run_number }}
+          name: Labs 1 and 2 - Linux build ${{ github.run_number }}
           body: |
-            Automated release build of Lab 1 (variants 1.3 Rectangle and 1.4.1 Set).
+            Automated release build of Lab 1 (variants 1.3 Rectangle and 1.4.1 Set)
+            and Lab 2 (Repair Firm, Python).
 
             Contents:
-            - bin/RectangleApp, bin/SetApp - Linux console executables
-            - Full Doxygen HTML documentation (docs/)
-            - Source code and unit tests
-            - Build instructions in the repository README
-          files: lab1_linux.zip
+            - lab1_linux.zip - console executables, Doxygen docs, sources and tests
+            - lab2_linux.zip - Repair Firm Python sources, tests and run instructions
+          files: |
+            lab1_linux.zip
+            lab2_linux.zip

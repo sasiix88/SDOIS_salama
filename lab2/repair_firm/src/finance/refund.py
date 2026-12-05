@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 from ..exceptions import PaymentError
 
 if TYPE_CHECKING:
-    from datetime import date
     from ..staff.employee import Employee
     from .payment import Payment
 
