@@ -1,6 +1,7 @@
 """Tests for the staff package."""
 
 import pytest
+
 from src.exceptions import InsufficientQualificationError, RepairFirmError
 from src.staff.employee import Employee
 from src.staff.engineer import Engineer

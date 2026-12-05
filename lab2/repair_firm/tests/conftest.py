@@ -1,6 +1,7 @@
 """Shared test fixtures for the repair firm tests."""
 
 import pytest
+
 from src.clients.address import Address
 from src.clients.client import Client
 from src.clients.contact_info import ContactInfo

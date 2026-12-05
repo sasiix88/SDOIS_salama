@@ -1,0 +1,20 @@
+include("/usr/share/cmake/Modules/GoogleTestAddTests.cmake")
+gtest_discover_tests_impl(
+  TEST_TARGET [==[TestRectangle]==]
+  TEST_EXECUTABLE [==[/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle/TestRectangle]==]
+  TEST_EXECUTOR [==[]==]
+  TEST_WORKING_DIR [==[/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle]==]
+  TEST_EXTRA_ARGS [==[]==]
+  TEST_PROPERTIES [==[]==]
+  TEST_PREFIX [==[]==]
+  TEST_SUFFIX [==[]==]
+  TEST_FILTER [==[]==]
+  NO_PRETTY_TYPES [==[FALSE]==]
+  NO_PRETTY_VALUES [==[FALSE]==]
+  TEST_LIST [==[TestRectangle_TESTS]==]
+  CTEST_FILE [==[/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle/TestRectangle_e3b0c442_tests.cmake]==]
+  TEST_DISCOVERY_TIMEOUT [==[5]==]
+  TEST_DISCOVERY_EXTRA_ARGS [==[]==]
+  TEST_XML_OUTPUT_DIR [==[]==]
+  TEST_JSON_OUTPUT_DIR [==[/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle]==]
+)

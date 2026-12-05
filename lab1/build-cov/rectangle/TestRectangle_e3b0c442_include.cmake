@@ -1,0 +1,5 @@
+if(EXISTS "/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle/TestRectangle_e3b0c442_tests.cmake")
+  include("/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/rectangle/TestRectangle_e3b0c442_tests.cmake")
+else()
+  add_test(TestRectangle_NOT_BUILT TestRectangle_NOT_BUILT)
+endif()

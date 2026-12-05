@@ -1,6 +1,7 @@
 """Tests for the parts package."""
 
 import pytest
+
 from src.exceptions import InvalidPartError, PartOutOfStockError, RepairFirmError
 from src.parts.inventory_auditor import InventoryAuditor
 from src.parts.part_category import PartCategory

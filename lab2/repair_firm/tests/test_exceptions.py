@@ -1,6 +1,7 @@
 """Tests that all twelve custom exceptions work as expected."""
 
 import pytest
+
 from src.clients.repair_request import RepairRequest
 from src.exceptions import (
     DeviceNotSupportedError,

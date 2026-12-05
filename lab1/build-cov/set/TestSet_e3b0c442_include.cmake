@@ -1,0 +1,5 @@
+if(EXISTS "/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/set/TestSet_e3b0c442_tests.cmake")
+  include("/home/sasiix/Documents/codeProjects/SDOIS_salama/lab1/build-cov/set/TestSet_e3b0c442_tests.cmake")
+else()
+  add_test(TestSet_NOT_BUILT TestSet_NOT_BUILT)
+endif()
