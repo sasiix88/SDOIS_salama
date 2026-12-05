@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, "feature**"]
+    branches: [main, "feature**", "lab2**"]
   pull_request:
     branches: [main]
 
@@ -80,4 +80,39 @@ jobs:
           name: lab1-doxygen-docs
           path: lab1/build/docs/
 
+          if-no-files-found: warn
+
+  lab2:
+    name: Lab 2 - Lint, Tests, Coverage, Inventory
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r lab2/repair_firm/requirements.txt
+
+      - name: Static analysis (ruff)
+        run: ruff check lab2/repair_firm/src lab2/repair_firm/tests lab2/repair_firm/tools
+
+      - name: Run tests with coverage (must be over 90%)
+        working-directory: lab2/repair_firm
+        run: pytest --cov=src --cov-report=xml --cov-fail-under=90
+
+      - name: Check inventory minimums
+        working-directory: lab2/repair_firm
+        run: python tools/inventory.py --check
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab2-coverage
+          path: lab2/repair_firm/coverage.xml
           if-no-files-found: warn
