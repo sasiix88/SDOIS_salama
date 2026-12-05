@@ -10,7 +10,6 @@ from src.firm.fleet_vehicle import FleetVehicle
 from src.firm.on_site_visit import OnSiteVisit
 from src.firm.repair_catalog import RepairCatalog
 from src.parts.warehouse import Warehouse
-from src.staff.technician import Technician
 from src.workflow.price_list import PriceList
 
 

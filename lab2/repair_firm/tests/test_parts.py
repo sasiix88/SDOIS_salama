@@ -5,7 +5,6 @@ import pytest
 from src.exceptions import InvalidPartError, PartOutOfStockError, RepairFirmError
 from src.parts.inventory_auditor import InventoryAuditor
 from src.parts.part_category import PartCategory
-from src.parts.purchase_order import PurchaseOrder
 from src.parts.shipment import Shipment
 from src.parts.spare_part import SparePart
 from src.parts.stock_item import StockItem

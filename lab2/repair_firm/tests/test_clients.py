@@ -7,8 +7,6 @@ from src.clients.client import Client
 from src.clients.contact_info import ContactInfo
 from src.clients.device_component import DeviceComponent
 from src.clients.diagnostic_report import DiagnosticReport
-from src.clients.laptop import Laptop
-from src.clients.phone import Phone
 from src.clients.refrigerator import Refrigerator
 from src.clients.repair_request import RepairRequest
 from src.clients.television import Television
