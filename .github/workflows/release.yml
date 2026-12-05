@@ -104,21 +104,46 @@ jobs:
           cp lab2/repair_firm/.coveragerc dist/lab2/
           cp lab2/repair_firm/README.md dist/lab2/
 
+          # Console-menu launcher for use from a file manager (stdlib only, no install needed)
+          printf '%s\n' \
+            '#!/usr/bin/env bash' \
+            'cd "$(dirname "$(readlink -f "$0")")"' \
+            'exec python3 -m src.cli' \
+            > dist/lab2/run_RepairFirm.sh
+          chmod +x dist/lab2/run_RepairFirm.sh
+
+          printf '%s\n' \
+            '[Desktop Entry]' \
+            'Type=Application' \
+            'Name=Repair Firm (Lab 2)' \
+            'Exec=bash -c '"'"'cd "$(dirname "%k")" && python3 -m src.cli'"'"'' \
+            'Terminal=true' \
+            'Categories=Application;' \
+            > dist/lab2/RepairFirm.desktop
+
           printf '%s\n' \
             '# How to run Lab 2' \
             '' \
-            'Python 3 with a virtual environment:' \
+            'This is a console menu program: it runs in a terminal.' \
+            '' \
+            'From a file manager: double-click run_RepairFirm.sh' \
+            '(or RepairFirm.desktop, depending on your desktop environment).' \
+            'It needs only Python 3, no install step.' \
+            '' \
+            'From a terminal:' \
+            '' \
+            '    cd lab2' \
+            '    python3 -m src.cli' \
+            '' \
+            'Wiring demo (no interaction):' \
+            '' \
+            '    python3 -m src.main' \
+            '' \
+            'Tests with coverage (needs the dev tools):' \
             '' \
             '    python -m venv .venv' \
             '    source .venv/bin/activate' \
             '    pip install -r requirements.txt' \
-            '' \
-            'Console menu:' \
-            '' \
-            '    python -m src.cli' \
-            '' \
-            'Tests with coverage:' \
-            '' \
             '    pytest --cov=src' \
             '' \
             'Class inventory tables: see README.md' \
@@ -136,7 +161,8 @@ jobs:
 
             Contents:
             - lab1_linux.zip - console executables, Doxygen docs, sources and tests
-            - lab2_linux.zip - Repair Firm Python sources, tests and run instructions
+            - lab2_linux.zip - Repair Firm Python sources, tests, a file manager
+              launcher (run_RepairFirm.sh) and run instructions
           files: |
             lab1_linux.zip
             lab2_linux.zip
