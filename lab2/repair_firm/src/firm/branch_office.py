@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from datetime import date
     from ..clients.address import Address
     from ..parts.warehouse import Warehouse
     from ..staff.employee import Employee

@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING
 from ..exceptions import InvalidPartError
 
 if TYPE_CHECKING:
-    from .repair_order import RepairOrder
-    from ..parts.stock_item import StockItem
     from ..finance.discount import Discount
+    from ..parts.stock_item import StockItem
+    from .repair_order import RepairOrder
 
 
 class Estimate:

@@ -26,9 +26,9 @@ class Invoice:
 
     def add_item(self, name: str, amount: float) -> None:
         """Add a line item, refusing totals above the approved estimate."""
-        if self.order.estimate is not None:
-            if self.compute_total() + amount > self.order.estimate.compute_total():
-                raise EstimateExceededError("line item goes over the approved estimate")
+        if (self.order.estimate is not None
+                and self.compute_total() + amount > self.order.estimate.compute_total()):
+            raise EstimateExceededError("line item goes over the approved estimate")
         self.items.append((name, amount))
 
     def compute_total(self) -> float:

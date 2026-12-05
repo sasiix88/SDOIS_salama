@@ -6,9 +6,9 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ..staff.technician import Technician
     from .price_list import PriceList
     from .repair_order import RepairOrder
-    from ..staff.technician import Technician
 
 
 class JobRecord:

@@ -6,9 +6,10 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from datetime import datetime
-    from .device import Device
-    from ..staff.technician import Technician
+
     from ..parts.spare_part import SparePart
+    from ..staff.technician import Technician
+    from .device import Device
 
 
 class DiagnosticReport:

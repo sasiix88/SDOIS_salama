@@ -280,7 +280,7 @@ def file_warranty_claim(state: dict) -> None:
 def leave_review(state: dict) -> None:
     """Rate a finished repair."""
     order = pick_order(state)
-    rating = ask_int(f"rating (1-5): ")
+    rating = ask_int("rating (1-5): ")
     comment = ask("comment: ")
     review_id = len(state["reviews"]) + 1
     review = Review(review_id, order, rating, comment, TODAY)

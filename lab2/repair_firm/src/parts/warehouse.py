@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 from ..exceptions import RepairFirmError
 
 if TYPE_CHECKING:
-    from datetime import date
     from ..clients.address import Address
     from .spare_part import SparePart
     from .stock_item import StockItem

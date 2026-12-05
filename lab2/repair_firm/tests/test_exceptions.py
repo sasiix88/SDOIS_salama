@@ -1,14 +1,21 @@
 """Tests that all twelve custom exceptions work as expected."""
 
 import pytest
-
 from src.clients.repair_request import RepairRequest
-from src.exceptions import (DeviceNotSupportedError, EstimateExceededError,
-                            InsufficientQualificationError, InvalidClientDataError,
-                            InvalidOrderStateError, InvalidPartError,
-                            OrderNotFoundError, PartOutOfStockError, PaymentError,
-                            RepairFirmError, TechnicianNotAvailableError,
-                            WarrantyExpiredError)
+from src.exceptions import (
+    DeviceNotSupportedError,
+    EstimateExceededError,
+    InsufficientQualificationError,
+    InvalidClientDataError,
+    InvalidOrderStateError,
+    InvalidPartError,
+    OrderNotFoundError,
+    PartOutOfStockError,
+    PaymentError,
+    RepairFirmError,
+    TechnicianNotAvailableError,
+    WarrantyExpiredError,
+)
 from src.finance.invoice import Invoice
 from src.parts.part_category import PartCategory
 from src.parts.spare_part import SparePart

@@ -1,6 +1,6 @@
 """Tests for the console menu and the demo script."""
 
-import src.cli as cli
+from src import cli
 import src.main as demo
 
 

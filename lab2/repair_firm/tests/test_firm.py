@@ -1,10 +1,13 @@
 """Tests for the firm package."""
 
 import pytest
-
 from src.clients.repair_request import RepairRequest
-from src.exceptions import (DeviceNotSupportedError, InvalidOrderStateError,
-                            OrderNotFoundError, TechnicianNotAvailableError)
+from src.exceptions import (
+    DeviceNotSupportedError,
+    InvalidOrderStateError,
+    OrderNotFoundError,
+    TechnicianNotAvailableError,
+)
 from src.firm.branch_office import BranchOffice
 from src.firm.fleet_vehicle import FleetVehicle
 from src.firm.on_site_visit import OnSiteVisit

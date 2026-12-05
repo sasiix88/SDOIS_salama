@@ -18,7 +18,7 @@ class Shift:
         """Length of the shift in hours."""
         return self.end_hour - self.start_hour
 
-    def conflicts_with(self, other: "Shift") -> bool:
+    def conflicts_with(self, other: Shift) -> bool:
         """True when two shifts overlap on the same day."""
         return (self.day == other.day
                 and self.start_hour < other.end_hour

@@ -8,10 +8,11 @@ from ..exceptions import InvalidClientDataError
 
 if TYPE_CHECKING:  # only for type hints, avoids circular imports
     from datetime import datetime
+
+    from ..finance.loyalty_program import LoyaltyProgram
     from .address import Address
     from .contact_info import ContactInfo
     from .repair_request import RepairRequest
-    from ..finance.loyalty_program import LoyaltyProgram
 
 
 class Client:

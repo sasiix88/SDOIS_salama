@@ -1,7 +1,6 @@
 """Tests for the quality package."""
 
 import pytest
-
 from src.exceptions import RepairFirmError
 from src.quality.complaint import Complaint
 from src.quality.notification_service import NotificationService

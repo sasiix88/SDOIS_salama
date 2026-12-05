@@ -67,11 +67,12 @@ def collect_functions(item, info):
                 for target in stmt.targets:
                     if isinstance(target, ast.Attribute) and target.value.id == "self":
                         info.fields.append(target.attr)
-            if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Attribute):
-                if stmt.target.value.id == "self":
-                    info.fields.append(stmt.target.attr)
-                    info.associations.append((stmt.target.attr,
-                                              ast.unparse(stmt.annotation)))
+            if (isinstance(stmt, ast.AnnAssign)
+                    and isinstance(stmt.target, ast.Attribute)
+                    and stmt.target.value.id == "self"):
+                info.fields.append(stmt.target.attr)
+                info.associations.append((stmt.target.attr,
+                                          ast.unparse(stmt.annotation)))
     else:
         info.behaviors.append(item.name)
 

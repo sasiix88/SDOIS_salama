@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .device import Device
     from ..parts.spare_part import SparePart
+    from .device import Device
 
 
 class DeviceComponent:
